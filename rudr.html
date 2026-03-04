@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Playlist Manager</title>
+    <style>
+        :root {
+            --spotify-green: #1DB954;
+            --dark-bg: #121212;
+            --text-primary: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .player {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .embed-wrap {
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .embed-wrap:hover {
+            transform: scale(1.01);
+        }
+
+        iframe {
+            width: 100%;
+            height: 352px;
+            border: none;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .meta a {
+            color: var(--spotify-green);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .meta a:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <main class="player" role="main" aria-labelledby="playlist-title">
+        <div class="header">
+            <h1 id="playlist-title">Spotify Playlists</h1>
+            <button onclick="toggleView()" class="view-toggle">Toggle View</button>
+        </div>
+
+        <div id="playlists-container">
+            <div class="embed-wrap" aria-hidden="false">
+                <iframe
+                    title="Spotify playlist: 0HHWg2C72qDNKpSochOMMb"
+                    data-testid="embed-iframe"
+                    style="border-radius:12px"
+                    src="https://open.spotify.com/embed/playlist/0HHWg2C72qDNKpSochOMMb?utm_source=generator"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="embed-wrap" aria-hidden="false">
+                <iframe
+                    title="Spotify playlist: 0MBV30NKVfoDuL200xc7cI"
+                    data-testid="embed-iframe"
+                    style="border-radius:12px"
+                    src="https://open.spotify.com/embed/playlist/0MBV30NKVfoDuL200xc7cI?utm_source=generator"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="meta">
+            <div>Built with Spotify Embed</div>
+            <div>
+                <a href="https://open.spotify.com/playlist/0HHWg2C72qDNKpSochOMMb" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleView() {
+            const container = document.getElementById('playlists-container');
+            container.style.display = container.style.display === 'grid' ? 'block' : 'grid';
+            if (container.style.display === 'grid') {
+                container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+                container.style.gap = '1rem';
+            }
+        }
+
+        // Initialize responsive layout
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth > 768) {
+                toggleView();
+            }
+        });
+    </script>
+</body>
+</html>
